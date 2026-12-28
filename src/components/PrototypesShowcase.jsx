@@ -13,7 +13,12 @@ import {
   Play,
   RotateCcw,
   FileSpreadsheet,
-  ChevronRight
+  ChevronRight,
+  ExternalLink,
+  Code2,
+  Building2,
+  Gamepad2,
+  FileText
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { prototypes } from '../data/portfolioData';
@@ -75,7 +80,7 @@ export default function PrototypesShowcase() {
           Built to solve everyday problems.
         </h2>
         <p className="text-zinc-400 text-base sm:text-lg">
-          Functional applications I built to scratch real everyday itches — from comparing quick-commerce grocery carts to stopping zombie subscriptions before they charge your card.
+          Functional applications, systems simulators, and games I built — each with source code and a live demo you can try right now.
         </p>
 
         {/* Prototype Segmented Navigation */}
@@ -184,6 +189,36 @@ export default function PrototypesShowcase() {
                 ))}
               </div>
             </div>
+
+            {/* Live Demo & Source Code Action Buttons */}
+            {(activeProto.liveUrl || activeProto.githubUrl) && (
+              <div className="pt-3 flex flex-wrap items-center gap-3">
+                {activeProto.liveUrl && (
+                  <a
+                    href={activeProto.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => playSuccessChime()}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-semibold text-xs sm:text-sm hover:bg-zinc-200 transition-all active:scale-95 shadow-lg shadow-white/10"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    <span>{activeProto.demoLabel || 'Live Demo'}</span>
+                  </a>
+                )}
+                {activeProto.githubUrl && (
+                  <a
+                    href={activeProto.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => playTactileClick()}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 text-zinc-200 hover:text-white border border-white/15 font-medium text-xs sm:text-sm transition-all active:scale-95"
+                  >
+                    <Code2 className="w-4 h-4" />
+                    <span>View Source on GitHub</span>
+                  </a>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Right Interactive Simulator (5 cols) */}
@@ -379,6 +414,90 @@ export default function PrototypesShowcase() {
                   <div className="text-[11px] text-zinc-500 text-center font-mono">
                     Chart.js + LocalStorage Persistence + Evidence Link Hash
                   </div>
+                </div>
+              )}
+
+              {activeProto.id === 'hotelreservation' && (
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between text-xs text-zinc-400">
+                    <span className="flex items-center gap-1.5 font-medium text-cyan-300">
+                      <Building2 className="w-4 h-4" />
+                      Grand Operations Console
+                    </span>
+                    <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">
+                      5 Live Modules
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    {[
+                      { label: 'Booking Engine', state: 'Active', color: 'text-emerald-400' },
+                      { label: 'Check-In Desk', state: 'Console', color: 'text-cyan-400' },
+                      { label: 'Housekeeping', state: 'Live Board', color: 'text-amber-400' },
+                      { label: 'Billing & KPIs', state: 'Analytics', color: 'text-blue-400' },
+                    ].map((mod) => (
+                      <div key={mod.label} className="p-2.5 rounded-xl bg-black/50 border border-white/5">
+                        <div className="font-semibold text-white">{mod.label}</div>
+                        <div className={`text-[10px] font-mono mt-0.5 ${mod.color}`}>● {mod.state}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center gap-2.5 text-xs text-cyan-200">
+                    <FileText className="w-4 h-4 text-cyan-400 shrink-0" />
+                    <span>Includes Python + ReportLab generator for a <strong>36-page PDF report</strong> with custom diagrams.</span>
+                  </div>
+                </div>
+              )}
+
+              {activeProto.id === 'potioncatcher2d' && (
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between text-xs text-zinc-400">
+                    <span className="flex items-center gap-1.5 font-medium text-rose-300">
+                      <Gamepad2 className="w-4 h-4" />
+                      Unity 6 Arcade Prototype
+                    </span>
+                    <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/25">
+                      Play in Browser
+                    </span>
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-gradient-to-br from-rose-500/10 via-purple-500/10 to-black border border-white/10 space-y-2 text-xs">
+                    <div className="flex justify-between">
+                      <span className="text-zinc-400">Core Loop:</span>
+                      <span className="text-white font-medium">Catch ingredients, match recipes</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-zinc-400">Architecture:</span>
+                      <span className="text-rose-300 font-mono">Object Pooling + ScriptableObjects</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-zinc-400">Tooling:</span>
+                      <span className="text-purple-300 font-mono">Custom Editor Scene Builder</span>
+                    </div>
+                  </div>
+
+                  <div className="text-[11px] text-zinc-400 text-center">
+                    No install required — launch the HTML/JS browser prototype below.
+                  </div>
+                </div>
+              )}
+
+              {/* Direct Live App Launch Footer inside Preview Card */}
+              {activeProto.liveUrl && (
+                <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                  <span className="text-[10px] text-zinc-500 font-mono truncate">
+                    {activeProto.liveUrl.replace('https://', '')}
+                  </span>
+                  <a
+                    href={activeProto.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-400 hover:text-blue-300 shrink-0 transition-colors"
+                  >
+                    <span>Open App</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
                 </div>
               )}
             </div>

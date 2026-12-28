@@ -33,15 +33,15 @@ export default function ResumeModal({ isOpen, onClose }) {
     playSuccessChime();
     const resumeText = `
 ASHUTOSH GAUTAM
-Phone: ${personalInfo.phone} | Email: ${personalInfo.email} | Location: ${personalInfo.location}
+Open to Relocate | Phone: ${personalInfo.phone} | Email: ${personalInfo.email}
+LinkedIn: ${personalInfo.linkedin} | GitHub: ${personalInfo.github} | Portfolio: ${personalInfo.portfolioUrl}
 
 PROFESSIONAL SUMMARY
 ${personalInfo.about}
 
 TECHNICAL & PROFESSIONAL SKILLS
-- Technical Skills: Full-Stack Developer (MERN Stack Core), Application Testing & Debugger, Next.js, TypeScript, Python, JavaScript, HTML, CSS
-- Core Skills: Email Marketing, Lead Generation, SEO, Financial Market Analysis, Company Fundamentals, Data Analysis, Website Optimization, Advanced Excel, Professional Typing
-- Languages: English, Hindi, Bengali, Italian (Beginner)
+${technicalSkills.map((g) => `- ${g.category}: ${g.skills.map((s) => s.name).join(', ')}`).join('\n')}
+- Languages: ${personalInfo.languages.map((l) => `${l.name} (${l.level})`).join(', ')}
 
 PROFESSIONAL EXPERIENCE
 ${experiences
@@ -52,16 +52,15 @@ ${e.highlights.map((h) => `- ${h}`).join('\n')}`
   )
   .join('\n\n')}
 
-FEATURED TECHNICAL PROTOTYPES & MVPS
+PROJECTS
 ${prototypes
   .map(
-    (p) => `- ${p.title} (${p.status}): ${p.problem} Stack: ${p.tech.join(', ')}`
+    (p) => `- ${p.title} (${p.tech.join(', ')}): ${p.problem}\n  GitHub: ${p.githubUrl} | Demo: ${p.liveUrl}`
   )
   .join('\n\n')}
 
 EDUCATION
-- Adamas University: Bachelor of Computer Applications (BCA), 2023 – 2027 (Expected), Kolkata
-- Agrasain Boys' School: Higher Secondary (XII) & Secondary (X), Completed 2023, Howrah
+${education.map((e) => `- ${e.institution}: ${e.degree} (${e.period}, ${e.location})${e.badge.includes('CGPA') ? ` | ${e.badge}` : ''}`).join('\n')}
 
 INTERESTS & HOBBIES
 Swimming • Creative Photography • Secondary Language Learning
@@ -139,6 +138,8 @@ Swimming • Creative Photography • Secondary Language Learning
               ASHUTOSH GAUTAM
             </h1>
             <div className="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-zinc-400 print:text-zinc-700">
+              <span>{personalInfo.relocation}</span>
+              <span>•</span>
               <span className="flex items-center gap-1">
                 <Phone className="w-3.5 h-3.5 text-blue-400" />
                 {personalInfo.phone}
@@ -148,11 +149,13 @@ Swimming • Creative Photography • Secondary Language Learning
                 <Mail className="w-3.5 h-3.5 text-blue-400" />
                 {personalInfo.email}
               </span>
-              <span>•</span>
-              <span className="flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-blue-400" />
-                {personalInfo.location}
-              </span>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-blue-400 print:text-black pt-1">
+              <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="hover:underline">LinkedIn</a>
+              <span className="text-zinc-600">|</span>
+              <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
+              <span className="text-zinc-600">|</span>
+              <a href={personalInfo.portfolioUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">Portfolio</a>
             </div>
           </div>
 
@@ -172,17 +175,15 @@ Swimming • Creative Photography • Secondary Language Learning
               Technical & Professional Skills
             </h3>
             <div className="space-y-2 text-xs sm:text-sm text-zinc-300 print:text-black">
+              {technicalSkills.map((group) => (
+                <div key={group.category}>
+                  <strong className="text-white print:text-black">{group.category}:</strong>{' '}
+                  {group.skills.map((s) => s.name).join(', ')}
+                </div>
+              ))}
               <div>
-                <strong className="text-white print:text-black">Technical Skills:</strong>{' '}
-                Full-Stack Developer (MERN Stack Core), Application Testing & Debugger, Next.js, TypeScript, Python, JavaScript, HTML, CSS
-              </div>
-              <div>
-                <strong className="text-white print:text-black">Core Skills:</strong>{' '}
-                Email Marketing, Lead Generation, SEO, Financial Market Analysis, Company Fundamentals, Data Analysis, Website Optimization, Advanced Excel, Professional Typing
-              </div>
-              <div>
-                <strong className="text-white print:text-black">Languages:</strong>{' '}
-                English, Hindi, Bengali, Italian (Beginner)
+                <strong className="text-white print:text-black">Spoken Languages:</strong>{' '}
+                {personalInfo.languages.map((l) => `${l.name} (${l.level})`).join(', ')}
               </div>
             </div>
           </div>
@@ -228,13 +229,22 @@ Swimming • Creative Photography • Secondary Language Learning
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {prototypes.map((proto) => (
                 <div key={proto.id} className="p-3 rounded-xl bg-white/[0.03] border border-white/5 print:border-black/20 print:bg-transparent space-y-1">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <strong className="text-white print:text-black text-xs sm:text-sm font-bold">
                       {proto.title}
                     </strong>
-                    <span className="text-[10px] font-mono text-emerald-400 print:text-black">
-                      {proto.status.split('•')[0]}
-                    </span>
+                    <div className="flex items-center gap-2 text-[10px] font-mono shrink-0">
+                      {proto.githubUrl && (
+                        <a href={proto.githubUrl} target="_blank" rel="noopener noreferrer" className="text-zinc-300 hover:text-white underline print:text-black">
+                          GitHub
+                        </a>
+                      )}
+                      {proto.liveUrl && (
+                        <a href={proto.liveUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:text-emerald-300 underline print:text-black">
+                          {proto.demoLabel || 'Live Demo'}
+                        </a>
+                      )}
+                    </div>
                   </div>
                   <p className="text-[11px] text-zinc-300 print:text-zinc-800 leading-relaxed">
                     {proto.problem}
@@ -256,7 +266,12 @@ Swimming • Creative Photography • Secondary Language Learning
               <div key={i} className="flex justify-between items-baseline text-xs sm:text-sm">
                 <div>
                   <strong className="text-white print:text-black">{edu.institution}</strong>
-                  <div className="text-zinc-400 print:text-zinc-600">{edu.degree}</div>
+                  <div className="text-zinc-400 print:text-zinc-600">
+                    {edu.degree}
+                    {edu.badge.includes('CGPA') && (
+                      <span className="ml-2 text-blue-400 print:text-black font-mono text-[11px]">| {edu.badge}</span>
+                    )}
+                  </div>
                 </div>
                 <div className="text-right text-zinc-400 print:text-zinc-600 font-mono text-xs">
                   {edu.period} • {edu.location}

@@ -69,7 +69,7 @@ export default function Hero({ onOpenResume, onExplore }) {
       <div className="text-center max-w-4xl mx-auto space-y-5 z-10">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-xs font-medium">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span>Full-Stack Developer • Financial Data Analyst</span>
+          <span>Full-Stack Developer • AI/ML Trainee • Financial Data Analyst</span>
         </div>
 
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.08]">
@@ -148,13 +148,13 @@ export default function Hero({ onOpenResume, onExplore }) {
               <div>
                 <span className="text-white font-medium text-xs">Ashutosh Gautam</span>
                 <span className="text-zinc-500 text-[11px] ml-1.5 flex-inline items-center gap-1">
-                  • Kolkata, West Bengal
+                  • Kolkata • Open to Relocate
                 </span>
               </div>
             </div>
             <div className="flex items-center gap-2 text-zinc-400 text-xs">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Available for Full-Time & Intern Roles</span>
+              <span>Open to Software Dev, Web Dev & AI/ML Roles</span>
             </div>
           </div>
 
