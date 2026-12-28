@@ -63,7 +63,7 @@ export default function Navbar({ onOpenResume, activeTab = 'overview', onSelectT
         }`}
       >
         <nav
-          className={`flex items-center justify-between transition-all duration-500 w-full max-w-5xl rounded-full px-5 py-2.5 sm:px-6 sm:py-2.5 ${
+          className={`flex items-center justify-between gap-2 transition-all duration-500 w-full max-w-6xl rounded-full px-4 py-2 sm:px-5 sm:py-2 ${
             scrolled
               ? 'apple-glass shadow-2xl shadow-black/80 border border-white/15'
               : 'bg-black/40 backdrop-blur-md border border-white/10'
@@ -73,33 +73,33 @@ export default function Navbar({ onOpenResume, activeTab = 'overview', onSelectT
           {/* Brand & Live Status */}
           <button
             onClick={() => handleNavClick('overview')}
-            className="flex items-center gap-3 text-left focus:outline-none group cursor-pointer"
+            className="flex items-center gap-2.5 text-left focus:outline-none group cursor-pointer shrink-0"
           >
-            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-500 p-[1px] transition-transform duration-300 group-hover:scale-105">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-500 p-[1px] transition-transform duration-300 group-hover:scale-105 shrink-0">
               <div className="w-full h-full bg-[#090a0f] rounded-full flex items-center justify-center font-bold text-xs tracking-wider text-white">
                 AG
               </div>
             </div>
-            <div className="hidden sm:block">
-              <div className="font-semibold text-sm tracking-tight text-white group-hover:text-blue-400 transition-colors">
+            <div className="hidden sm:block whitespace-nowrap">
+              <div className="font-semibold text-sm tracking-tight text-white group-hover:text-blue-400 transition-colors leading-tight">
                 {personalInfo.name}
               </div>
-              <div className="flex items-center gap-1.5 text-[11px] text-zinc-400">
+              <div className="flex items-center gap-1.5 text-[10px] text-zinc-400 leading-tight">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 <span>Open to Roles</span>
               </div>
             </div>
           </button>
 
-          {/* Desktop Nav Items */}
-          <div className="hidden md:flex items-center gap-1 text-xs font-medium text-zinc-400">
-            {navLinks.map((link) => {
+          {/* Desktop Nav Items (excludes duplicate Contact link shown as CTA pill on right) */}
+          <div className="hidden md:flex items-center gap-0.5 text-xs font-medium text-zinc-400">
+            {navLinks.filter((l) => l.id !== 'contact').map((link) => {
               const isActive = activeTab === link.id;
               return (
                 <button
                   key={link.id}
                   onClick={() => handleNavClick(link.id)}
-                  className={`px-3 py-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'text-white bg-white/15 font-semibold shadow-inner border border-white/10'
                       : 'hover:text-zinc-100 hover:bg-white/5'
@@ -112,7 +112,7 @@ export default function Navbar({ onOpenResume, activeTab = 'overview', onSelectT
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {/* Apple Micro-Sound Toggle Button */}
             <button
               onClick={handleSoundToggle}
@@ -141,7 +141,7 @@ export default function Navbar({ onOpenResume, activeTab = 'overview', onSelectT
 
             <button
               onClick={() => handleNavClick('contact')}
-              className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white shadow-lg shadow-blue-500/20 transition-all duration-200 active:scale-95 cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white shadow-lg shadow-blue-500/20 transition-all duration-200 active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>Get in Touch</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
