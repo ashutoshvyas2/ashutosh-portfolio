@@ -444,8 +444,8 @@ export default function PrototypesShowcase() {
                   </div>
 
                   <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center gap-2.5 text-xs text-cyan-200">
-                    <FileText className="w-4 h-4 text-cyan-400 shrink-0" />
-                    <span>Includes Python + ReportLab generator for a <strong>36-page PDF report</strong> with custom diagrams.</span>
+                    <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" />
+                    <span>Streamlined front-desk workflow covering booking, check-in, housekeeping, billing, and live KPIs.</span>
                   </div>
                 </div>
               )}

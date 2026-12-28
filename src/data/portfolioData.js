@@ -111,7 +111,7 @@ export const prototypes = [
   {
     id: "hotelreservation",
     title: "Hotel Room Reservation System",
-    tagline: "Interactive hotel management simulator & 36-page automated PDF report",
+    tagline: "End-to-end hotel reservation & front-desk operations platform",
     category: "Hospitality & Systems",
     status: "Live Demo",
     statusColor: "cyan",
@@ -119,14 +119,14 @@ export const prototypes = [
     githubUrl: "https://github.com/ashutoshvyas2/hotel-reservation-system",
     liveUrl: "https://ashutoshvyas2.github.io/hotel-reservation-system/",
     demoLabel: "Live Demo",
-    problem: "Interactive hotel management simulator (booking engine, check-in console, housekeeping board, billing, KPIs) paired with Python scripts that generate a 36-page technical PDF report with custom diagrams.",
+    problem: "Interactive hotel management application uniting a booking engine, check-in console, housekeeping board, billing module, and live operational KPIs in one streamlined dashboard.",
     highlights: [
-      "Full interactive operations simulator: booking engine, check-in console, housekeeping board, billing, and KPIs.",
-      "Automated Python + ReportLab pipeline that generates a 36-page technical PDF report.",
-      "Includes custom-generated architecture and workflow diagrams inside the documentation."
+      "Real-time room booking engine with availability checks and instant reservation tracking.",
+      "Unified front-desk check-in console paired with a live housekeeping status board.",
+      "Automated billing calculations and executive KPI dashboard for daily occupancy insights."
     ],
-    tech: ["HTML", "CSS", "JavaScript", "Python", "ReportLab"],
-    metrics: { primary: "36-Page", label: "PDF Report", secondary: "5 Modules", secLabel: "Booking to KPIs" }
+    tech: ["HTML", "CSS", "JavaScript"],
+    metrics: { primary: "5", label: "Core Modules", secondary: "Live Demo", secLabel: "Booking to KPIs" }
   },
   {
     id: "potioncatcher2d",
