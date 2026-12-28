@@ -412,18 +412,18 @@ export default function F1Cursor() {
   return (
     <>
       {/* ========================================================
-          FLOATING F1 CAR & PIT CREW CANVAS (30px Precision Racer)
+          FLOATING F1 CAR & PIT CREW CANVAS (38px Precision Racer)
          ======================================================== */}
       <div
         ref={containerRef}
         aria-hidden="true"
-        className={`fixed top-0 left-0 w-[30px] h-[16px] z-50 pointer-events-none select-none transition-all duration-300 ${
+        className={`fixed top-0 left-0 w-[38px] h-[20px] z-50 pointer-events-none select-none transition-all duration-300 ${
           isSuppressed ? 'opacity-0 scale-75' : 'opacity-100 scale-100'
         }`}
         style={{
           willChange: 'transform',
-          marginLeft: '-15px',
-          marginTop: '-8px',
+          marginLeft: '-19px',
+          marginTop: '-10px',
         }}
       >
         {/* ========================================================
@@ -445,42 +445,42 @@ export default function F1Cursor() {
             <div className="absolute -top-3 -bottom-3 -left-4 -right-4 border border-dashed border-yellow-400/60 rounded-md animate-pulse" />
 
             {/* Front Jack Operator */}
-            <div className="absolute top-[1px] -right-5 flex items-center">
+            <div className="absolute top-[3px] -right-5 flex items-center">
               <div className="w-3.5 h-3.5 rounded-full bg-cyan-500/90 border border-white/20 shadow-md flex items-center justify-center text-[6px] font-bold text-black animate-bounce">
                 FJ
               </div>
             </div>
 
             {/* Rear Jack Operator */}
-            <div className="absolute top-[1px] -left-5 flex items-center">
+            <div className="absolute top-[3px] -left-5 flex items-center">
               <div className="w-3.5 h-3.5 rounded-full bg-cyan-500/90 border border-white/20 shadow-md flex items-center justify-center text-[6px] font-bold text-black animate-bounce">
                 RJ
               </div>
             </div>
 
             {/* 4 Tire Mechanics with Impact Wheel Guns & Sparks */}
-            <div className="absolute -top-3.5 left-[19px] flex flex-col items-center animate-pulse">
+            <div className="absolute -top-3.5 left-[24px] flex flex-col items-center animate-pulse">
               <span className="text-[7px] animate-spin">⚡</span>
               <div className="w-2.5 h-2.5 rounded-full bg-amber-500 text-[5px] flex items-center justify-center font-bold text-black">
                 W
               </div>
             </div>
 
-            <div className="absolute -bottom-3.5 left-[19px] flex flex-col items-center animate-pulse">
+            <div className="absolute -bottom-3.5 left-[24px] flex flex-col items-center animate-pulse">
               <div className="w-2.5 h-2.5 rounded-full bg-amber-500 text-[5px] flex items-center justify-center font-bold text-black">
                 W
               </div>
               <span className="text-[7px] animate-spin">⚡</span>
             </div>
 
-            <div className="absolute -top-3.5 left-[4px] flex flex-col items-center animate-pulse">
+            <div className="absolute -top-3.5 left-[5px] flex flex-col items-center animate-pulse">
               <span className="text-[7px] animate-spin">⚡</span>
               <div className="w-2.5 h-2.5 rounded-full bg-amber-500 text-[5px] flex items-center justify-center font-bold text-black">
                 W
               </div>
             </div>
 
-            <div className="absolute -bottom-3.5 left-[4px] flex flex-col items-center animate-pulse">
+            <div className="absolute -bottom-3.5 left-[5px] flex flex-col items-center animate-pulse">
               <div className="w-2.5 h-2.5 rounded-full bg-amber-500 text-[5px] flex items-center justify-center font-bold text-black">
                 W
               </div>
@@ -495,16 +495,16 @@ export default function F1Cursor() {
           className="relative"
           style={{
             transform: `rotate(${rotationRef.current}deg)`,
-            transformOrigin: '15px 8px',
+            transformOrigin: '19px 10px',
           }}
         >
 
           {/* ========================================================
-              F1 CAR VECTOR (30px Dynamic Color-Coded Tire Compounds)
+              F1 CAR VECTOR (38px Dynamic Color-Coded Tire Compounds)
              ======================================================== */}
           <svg
-            width="30"
-            height="16"
+            width="38"
+            height="20"
             viewBox="0 0 76 40"
             className={`overflow-visible filter drop-shadow-[0_2px_6px_rgba(6,182,212,0.45)] transition-transform ${
               isPitStop ? 'scale-105' : ''
