@@ -2,7 +2,7 @@ export const personalInfo = {
   name: "Ashutosh Gautam",
   role: "Full-Stack Developer, AI/ML Trainee & Financial Data Analyst",
   subheading: "Building clean, fast web applications, training in AI & Machine Learning, and translating financial market data into intuitive, human-centered experiences.",
-  location: "West Bengal, India",
+  location: "India",
   relocation: "Open to Relocate",
   email: "vyasashutosh551@gmail.com",
   phone: "+91 8482084419",

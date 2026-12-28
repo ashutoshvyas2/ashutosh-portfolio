@@ -66,19 +66,19 @@ export default function Hero({ onOpenResume, onExplore }) {
       <div className="absolute bottom-10 left-1/4 w-[400px] h-[300px] bg-blue-500/5 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Main Headline */}
-      <div className="text-center max-w-4xl mx-auto space-y-5 z-10">
+      <div className="text-center max-w-5xl mx-auto space-y-6 z-10">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-xs font-medium">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <span>Full-Stack Developer • AI/ML Trainee • Financial Data Analyst</span>
         </div>
 
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.08]">
-          Building software with <span className="text-gradient-accent">craft</span>. <br />
-          Exploring data with <span className="text-gradient-apple">curiosity</span>.
+        <h1 className="text-4xl sm:text-5xl md:text-[3.5rem] lg:text-[4rem] font-bold tracking-[-0.015em] text-white leading-[1.18]">
+          Building software with <span className="text-gradient-accent inline-block pb-[0.06em]">craft</span>. <br />
+          Exploring data with <span className="text-gradient-apple inline-block pb-[0.06em]">curiosity</span>.
         </h1>
 
-        <p className="text-base sm:text-xl text-zinc-300 font-normal max-w-2xl mx-auto tracking-normal leading-relaxed">
-          I'm <span className="text-white font-semibold">{personalInfo.name}</span> — a developer based in West Bengal, India. I enjoy building clean, responsive web apps and turning complex market data into clear, human-friendly tools.
+        <p className="text-base sm:text-xl text-zinc-300 font-normal max-w-2xl mx-auto tracking-normal leading-relaxed pt-1">
+          I'm <span className="text-white font-semibold">{personalInfo.name}</span> — a developer based in India. I enjoy building clean, responsive web apps and turning complex market data into clear, human-friendly tools.
         </p>
 
         {/* Action Button Row */}
