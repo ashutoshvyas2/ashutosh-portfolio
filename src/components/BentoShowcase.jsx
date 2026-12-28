@@ -185,7 +185,7 @@ export default function BentoShowcase() {
                   <div className="flex items-center justify-between text-xs text-zinc-400">
                     <span>Architecture</span>
                     <span className="text-blue-300 font-semibold flex items-center gap-1">
-                      MERN Core Engine
+                      Full-Stack Engine
                     </span>
                   </div>
                 </div>

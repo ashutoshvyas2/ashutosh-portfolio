@@ -21,7 +21,7 @@ export const personalInfo = {
 };
 
 export const stats = [
-  { value: "Full Stack", label: "Software Engineer", detail: "MERN Core, Next.js, TypeScript" },
+  { value: "Full Stack", label: "Software Engineer", detail: "Full-Stack, Next.js, TypeScript" },
   { value: "6", label: "Live Projects", detail: "Web Apps, Hotel Sim, Unity 2D" },
   { value: "5", label: "Internships", detail: "AI/ML, Tech, Finance & Ops" },
   { value: "7.47", label: "BCA CGPA", detail: "Adamas University (up to 6th sem)" }

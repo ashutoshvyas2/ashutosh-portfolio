@@ -99,7 +99,7 @@ export default function Footer() {
           <div className="flex items-center justify-center sm:justify-start gap-2 font-medium text-zinc-300">
             <span>{personalInfo.name}</span>
             <span>•</span>
-            <span className="text-zinc-500">Full-Stack Developer (MERN Core) & Financial Analyst</span>
+            <span className="text-zinc-500">Full-Stack Developer & Financial Analyst</span>
           </div>
           <p className="text-[11px] text-zinc-600">
             © {new Date().getFullYear()} Ashutosh Gautam. Built with precision and care.
